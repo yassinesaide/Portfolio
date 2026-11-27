@@ -84,6 +84,8 @@ h4{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;col
 .skill b{font:600 14px/1.6 var(--body)}
 @media (max-width:560px){.skill{grid-template-columns:1fr}}
 
+.ai{margin:0;padding-left:18px;display:grid;gap:10px}
+.ai li{max-width:72ch}
 .edu{display:grid;gap:8px}
 .edu p{margin:0}
 footer{padding-top:28px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
@@ -102,7 +104,7 @@ footer{padding-top:28px;color:var(--muted);font-size:13px;border-top:1px solid v
   <div class="contact">
     <span id="mail">yassinesaide333@gmail.com</span>
     <button class="copy" id="copyMail" type="button">Copy email</button>
-    <a href="https://linkedin.com/in/yassine-saide">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/yassine-saide-9802a819b">LinkedIn</a>
     <a href="https://github.com/yassinesaide">GitHub</a>
   </div>
 </header>
@@ -118,6 +120,16 @@ footer{padding-top:28px;color:var(--muted);font-size:13px;border-top:1px solid v
 </section>
 
 <section>
+  <h2>How I build with AI</h2>
+  <ul class="ai">
+    <li><b>Agents write, I own.</b> I use Claude Code every day to implement, test and refactor, and I review and test every change before it ships.</li>
+    <li><b>Agent-friendly repositories.</b> In Inventra, a <code>CLAUDE.md</code> holds the conventions and a dated journal of every step, so humans and agents share the same context.</li>
+    <li><b>Specs and small steps.</b> I write the specification first and split work into small, verifiable tasks.</li>
+    <li><b>Proof, not promises.</b> Inventra was rebuilt this way (65 integration tests), and <a href="https://github.com/yassinesaide/payroll-ledger-api">payroll-ledger-api</a> was built by directing an agent from a written brief, then verified with concurrency and load tests.</li>
+  </ul>
+</section>
+
+<section>
   <h2>Selected work</h2>
   <div class="work">
     <article class="item lead">
@@ -129,7 +141,20 @@ footer{padding-top:28px;color:var(--muted);font-size:13px;border-top:1px solid v
           <div class="chips"><span>React</span><span>TypeScript</span><span>Capacitor</span><span>React Native</span></div></div>
         <div class="side"><h4>Backend</h4>
           <ul><li>Tenant isolation on a shared MySQL database: middleware context injection and <code>tenant_id</code> scoping; subscription plans.</li><li>API of about 40 controllers and 35 data models.</li><li>Automated PDF contracts with e-signature, invoicing, GPS tracking, real-time messaging and WhatsApp notifications.</li><li>Python FastAPI OCR service that reads Moroccan ID cards, driving licences and passport MRZ.</li></ul>
-          <div class="chips"><span>Node.js</span><span>Express</span><span>MySQL</span><span>Socket.io</span><span>Redis</span><span>FastAPI</span><span>GCP</span></div></div>
+          <div class="chips"><span>Node.js</span><span>Express</span><span>MySQL</span><span>Socket.io</span><span>Redis</span><span>FastAPI</span><span>OVHcloud</span></div></div>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="top"><h3>ShopPilot</h3><span class="meta">AI assistant for shopkeepers · in development</span></div>
+      <p class="what">An LLM agent that answers shopkeepers' questions about their own shop, grounded in their data.</p>
+      <div class="split">
+        <div class="side"><h4>Agent</h4>
+          <ul><li>Tool calling through MCP, so the model works with the shop's own tools and data.</li><li>Retrieval with bge-m3 embeddings and pgvector semantic search.</li><li>Switch between Claude and a local Qwen3 model (Ollama) to balance cost, privacy and quality.</li></ul>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>MCP</span><span>pgvector</span><span>Ollama</span></div></div>
+        <div class="side"><h4>Evaluation</h4>
+          <ul><li>A benchmark of the agent's failure modes: 16/16.</li><li>240 automated tests, so prompts, retrieval and models can change safely.</li></ul>
+          <div class="chips"><span>pytest</span><span>Evals</span><span>Claude</span></div></div>
       </div>
     </article>
 
@@ -212,9 +237,9 @@ footer{padding-top:28px;color:var(--muted);font-size:13px;border-top:1px solid v
   <div class="skills">
     <div class="skill"><b>Languages</b><span>TypeScript, JavaScript, Java 17, Python, SQL</span></div>
     <div class="skill"><b>Backend</b><span>Node.js, Express, Spring Boot, FastAPI, REST, WebSockets</span></div>
-    <div class="skill"><b>Frontend</b><span>React, Next.js, Redux Toolkit, Tailwind CSS, Angular, Electron, React Native</span></div>
+    <div class="skill"><b>Frontend</b><span>React, Redux Toolkit, Tailwind CSS, Angular, Electron, React Native, Next.js (basics)</span></div>
     <div class="skill"><b>Data</b><span>MySQL, PostgreSQL, Redis, Prisma, Flyway</span></div>
-    <div class="skill"><b>DevOps &amp; quality</b><span>Docker, GitHub Actions, GCP, Nginx, Linux, Jest, JUnit 5, OpenAPI, JWT, RBAC</span></div>
+    <div class="skill"><b>DevOps &amp; quality</b><span>Docker, GitHub Actions, OVHcloud (Linux VPS), Vercel, Nginx, Linux, Jest, pytest, JUnit 5, OpenAPI, JWT, RBAC</span></div>
   </div>
 </section>
 
